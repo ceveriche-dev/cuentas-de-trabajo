@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Registro privado y local de pagos y saldos organizado en cinco sectores."
+    />
+    <meta name="theme-color" content="#f5f7f4" />
+    <title>Mis cuentas del agua</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mis cuentas del agua, inicio">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Mis cuentas <strong>del agua</strong></span>
+      </a>
+      <div class="topbar-actions">
+        <div class="local-badge">
+          <span class="local-dot" aria-hidden="true"></span>
+          Guardado en este dispositivo
+        </div>
+        <button id="sign-out" class="sign-out-button" type="button" hidden>Salir</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="welcome-screen" class="welcome-screen" aria-labelledby="welcome-title">
+      <div class="welcome-card">
+        <div class="welcome-watermark" aria-hidden="true">
+          <svg viewBox="0 0 120 150" focusable="false">
+            <path d="M60 8C49 29 20 61 20 91a40 40 0 0 0 80 0C100 61 71 29 60 8Z" fill="currentColor" />
+            <path d="M39 94c0 12 9 21 21 23" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="7" opacity=".8" />
+          </svg>
+        </div>
+        <p class="eyebrow">Panel de administración</p>
+        <h1 id="welcome-title">Bienvenidos a mis cuentas del agua</h1>
+        <p class="welcome-copy">
+          Administra clientes, pagos y saldos de tus cinco sectores desde un solo lugar.
+        </p>
+        <button id="welcome-button" class="welcome-button" type="button">Bienvenido</button>
+
+        <form id="admin-login" class="admin-login" hidden>
+          <h2>Acceso del administrador</h2>
+          <div class="field">
+            <label for="admin-email">Correo electrónico</label>
+            <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="admin@ejemplo.com" required />
+          </div>
+          <div class="field">
+            <label for="admin-password">Contraseña</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Escribe tu contraseña" required />
+          </div>
+          <button class="welcome-button login-submit" type="submit">Continuar al panel</button>
+          <p class="prototype-warning">
+            Prototipo visual: este formulario no verifica quién eres ni protege los datos.
+            No uses tu contraseña real.
+          </p>
+        </form>
+      </div>
+      </section>
+
+      <section id="app-shell" class="page-shell" hidden>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Registro personal</p>
+          <h1 id="page-title">Control de cuentas</h1>
+          <p class="intro-copy">
+            Organiza cada pago y saldo pendiente en el sector que le corresponde.
+          </p>
+        </div>
+        <div class="intro-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p>No se reciben pagos aquí: solo se anotan los datos.</p>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumen de todos los sectores">
+        <article class="summary-card">
+          <span class="summary-label">Registros</span>
+          <strong id="summary-count" class="summary-value">0</strong>
+          <span class="summary-caption">Personas anotadas</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Total pagado</span>
+          <strong id="summary-paid" class="summary-value">0</strong>
+          <span class="summary-caption">Suma de los pagos registrados</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Saldo pendiente</span>
+          <strong id="summary-owed" class="summary-value">0</strong>
+          <span class="summary-caption">Suma de lo que deben</span>
+        </article>
+      </section>
+
+      <section id="sector-picker" class="sector-picker" aria-labelledby="sector-picker-title">
+        <div class="sector-picker-heading">
+          <div>
+            <p class="eyebrow">Organiza tus cuentas</p>
+            <h2 id="sector-picker-title">Elige un sector para comenzar</h2>
+            <p>Entra al espacio que quieres consultar o actualizar.</p>
+          </div>
+          <span class="sector-picker-count">5 espacios</span>
+        </div>
+
+        <div class="sector-cards" role="group" aria-label="Sectores disponibles">
+          <button class="sector-card" type="button" data-sector-select="sector-1">
+            <span class="sector-card-art sector-art-one" aria-hidden="true">
+              <svg viewBox="0 0 220 150" focusable="false">
+                <circle cx="177" cy="37" r="22" fill="#fff" opacity=".42" />
+                <path d="M37 102c12-29 34-45 67-45s55 16 67 45v20H37z" fill="#fff" opacity=".38" />
+                <rect x="69" y="41" width="82" height="66" rx="13" fill="#fff" />
+                <path d="M69 56a15 15 0 0 1 15-15h52a15 15 0 0 1 15 15v7H69z" fill="#d9eee1" />
+                <rect x="82" y="71" width="55" height="8" rx="4" fill="#e7eee8" />
+                <circle cx="128" cy="92" r="8" fill="#2f7356" />
+                <path d="M128 87v10m3-8c-2-2-6-2-6 0 0 3 6 1 6 4 0 2-4 3-7 1" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.5" />
+              </svg>
+            </span>
+            <span class="sector-card-label"><strong>Sector 1</strong><span>Pagos y saldos</span></span>
+            <span class="sector-card-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="sector-card" type="button" data-sector-select="sector-2">
+            <span class="sector-card-art sector-art-two" aria-hidden="true">
+              <svg viewBox="0 0 220 150" focusable="false">
+              <circle cx="45" cy="39" r="18" fill="#fff" opacity=".4" />
+              <path d="m45 82 65-34 65 34v44H45z" fill="#fff" opacity=".35" />
+              <path d="M76 58h68l-7 66H83z" fill="#fff" />
+              <path d="M94 61c0-11 6-18 16-18s16 7 16 18" fill="none" stroke="#a66c3f" stroke-linecap="round" stroke-width="6" />
+              <path d="M92 83h36m-36 11h24" stroke="#f0d9c3" stroke-linecap="round" stroke-width="6" />
+              <circle cx="142" cy="103" r="14" fill="#d98b59" />
+              <path d="M142 97v12m3-9c-2-2-6-2-6 0 0 3 6 1 6 4 0 2-4 3-7 1" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.5" />
+              </svg>
+            </span>
+            <span class="sector-card-label"><strong>Sector 2</strong><span>Pagos y saldos</span></span>
+            <span class="sector-card-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="sector-card" type="button" data-sector-select="sector-3">
+            <span class="sector-card-art sector-art-three" aria-hidden="true">
+              <svg viewBox="0 0 220 150" focusable="false">
+              <circle cx="176" cy="39" r="20" fill="#fff" opacity=".38" />
+              <path d="M39 113 68 70l25 23 28-43 60 63v13H39z" fill="#fff" opacity=".35" />
+              <rect x="70" y="61" width="80" height="65" rx="10" fill="#fff" />
+              <path d="M91 61V49a19 19 0 0 1 38 0v12" fill="none" stroke="#547c99" stroke-linecap="round" stroke-width="7" />
+              <rect x="84" y="78" width="52" height="7" rx="3.5" fill="#dce8f0" />
+              <rect x="84" y="92" width="33" height="7" rx="3.5" fill="#dce8f0" />
+              <circle cx="130" cy="108" r="5" fill="#547c99" />
+              </svg>
+            </span>
+            <span class="sector-card-label"><strong>Sector 3</strong><span>Pagos y saldos</span></span>
+            <span class="sector-card-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="sector-card" type="button" data-sector-select="sector-4">
+            <span class="sector-card-art sector-art-four" aria-hidden="true">
+              <svg viewBox="0 0 220 150" focusable="false">
+              <circle cx="174" cy="39" r="20" fill="#fff" opacity=".4" />
+              <path d="M39 106c19-20 41-29 67-29s48 9 75 29v23H39z" fill="#fff" opacity=".35" />
+              <path d="M65 70 110 43l45 27v54H65z" fill="#fff" />
+              <path d="M59 68h102v17H59z" fill="#e8c5d5" />
+              <path d="M65 85h90" stroke="#be789c" stroke-dasharray="17 17" stroke-width="17" />
+              <rect x="78" y="96" width="22" height="28" rx="3" fill="#f3e6ee" />
+              <rect x="112" y="96" width="27" height="16" rx="3" fill="#f3e6ee" />
+              </svg>
+            </span>
+            <span class="sector-card-label"><strong>Sector 4</strong><span>Pagos y saldos</span></span>
+            <span class="sector-card-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="sector-card" type="button" data-sector-select="sector-5">
+            <span class="sector-card-art sector-art-five" aria-hidden="true">
+              <svg viewBox="0 0 220 150" focusable="false">
+              <circle cx="47" cy="39" r="20" fill="#fff" opacity=".4" />
+              <path d="M37 108c20-28 44-42 73-42s53 14 73 42v22H37z" fill="#fff" opacity=".35" />
+              <rect x="72" y="43" width="76" height="83" rx="10" fill="#fff" />
+              <path d="M91 43v-7a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v7" fill="#dbe9df" />
+              <path d="M88 66h45m-45 14h45m-45 14h22" stroke="#e1e9e3" stroke-linecap="round" stroke-width="6" />
+              <rect x="112" y="99" width="25" height="17" rx="4" fill="#78a88a" />
+              <path d="m117 109 5-5 4 3 6-7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+              </svg>
+            </span>
+            <span class="sector-card-label"><strong>Sector 5</strong><span>Pagos y saldos</span></span>
+            <span class="sector-card-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="account-workspace" class="workspace" aria-label="Registros por sector" hidden>
+        <div class="sector-bar">
+          <div>
+            <p class="eyebrow">Tus espacios</p>
+            <h2>Registros por sector</h2>
+          </div>
+          <button id="back-to-sectors" class="back-button" type="button">
+            <span aria-hidden="true">←</span> Volver a sectores
+          </button>
+          <div class="sector-tabs" role="tablist" aria-label="Sectores">
+            <button class="sector-tab active" id="tab-sector-1" type="button" role="tab" aria-selected="true" aria-controls="sector-panel" data-sector="sector-1">
+              <span class="tab-number">01</span> Sector 1
+            </button>
+            <button class="sector-tab" id="tab-sector-2" type="button" role="tab" aria-selected="false" aria-controls="sector-panel" data-sector="sector-2" tabindex="-1">
+              <span class="tab-number">02</span> Sector 2
+            </button>
+            <button class="sector-tab" id="tab-sector-3" type="button" role="tab" aria-selected="false" aria-controls="sector-panel" data-sector="sector-3" tabindex="-1">
+              <span class="tab-number">03</span> Sector 3
+            </button>
+            <button class="sector-tab" id="tab-sector-4" type="button" role="tab" aria-selected="false" aria-controls="sector-panel" data-sector="sector-4" tabindex="-1">
+              <span class="tab-number">04</span> Sector 4 
+            </button>
+            <button class="sector-tab" id="tab-sector-5" type="button" role="tab" aria-selected="false" aria-controls="sector-panel" data-sector="sector-5" tabindex="-1">
+              <span class="tab-number">05</span> Sector 5
+            </button>
+          </div>
+        </div>
+
+        <div id="sector-panel" class="sector-panel" role="tabpanel" aria-labelledby="tab-sector-1" tabindex="0">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Personas y movimientos</p>
+              <h2 id="active-sector-title">Sector 1</h2>
+            </div>
+            <span id="sector-count" class="count-pill">0 registros</span>
+          </div>
+
+          <form id="record-form" class="record-form">
+            <div class="form-heading">
+              <div>
+                <h3 id="form-title">Agregar un registro</h3>
+                <p>Completa la información de la persona y su cuenta.</p>
+              </div>
+              <span class="required-note">* Campos obligatorios</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="fields-column">
+                <div class="field">
+                  <label for="person-name">Nombre de la persona <span>*</span></label>
+                  <input id="person-name" name="person" type="text" maxlength="120" placeholder="Escribe el nombre" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="person-phone">Teléfono del cliente</label>
+                  <input id="person-phone" name="phone" type="tel" maxlength="30" placeholder="Ej. +57 300 123 4567" autocomplete="tel" />
+                </div>
+                <div class="amount-grid">
+                  <div class="field">
+                    <label for="amount-paid">Cuánto pagó <span>*</span></label>
+                    <input id="amount-paid" name="paid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required />
+                  </div>
+                  <div class="field">
+                    <label for="amount-owed">Cuánto debe <span>*</span></label>
+                    <input id="amount-owed" name="owed" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required />
+                  </div>
+                </div>
+                <div class="amount-grid">
+                  <div class="field">
+                    <label for="record-date">Fecha <span>*</span></label>
+                    <input id="record-date" name="date" type="date" required />
+                  </div>
+                  <div class="field">
+                    <label for="record-time">Hora <span>*</span></label>
+                    <input id="record-time" name="time" type="time" required />
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button id="submit-record" class="save-button" type="submit">
+                  <span aria-hidden="true">+</span> Guardar registro
+                  </button>
+                  <button id="cancel-edit" class="cancel-button" type="button" hidden>Cancelar edición</button>
+                </div>
+              </div>
+            </div>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <section class="records-section" aria-labelledby="records-title">
+            <div class="records-heading">
+              <div>
+                <p class="eyebrow">Historial</p>
+                <h3 id="records-title">Registros de <span id="records-sector-name">Sector 1</span></h3>
+              </div>
+            </div>
+            <div id="records-list" class="records-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <p class="privacy-note">
+        La información se guarda únicamente en este navegador. No se envía a un servidor.
+        El acceso de demostración no es una contraseña de seguridad. Otras personas con acceso a este dispositivo podrían ver los registros.
+      </p>
+      </section>
+    </main>
+  </body>
+</html>
